@@ -1021,7 +1021,7 @@ input:focus-visible {
   background: var(--page);
   overflow-y: auto;
   overflow-x: hidden;
-  padding: calc(110 * var(--w)) calc(48 * var(--w)) calc(80 * var(--w));
+  padding: calc(110 * var(--w)) calc(64 * var(--w)) calc(80 * var(--w));
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
@@ -1042,11 +1042,16 @@ input:focus-visible {
 }
 
 .list-grid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  column-gap: calc(87 * var(--w));
-  row-gap: calc(46 * var(--w));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  column-gap: calc(96 * var(--w));
+  row-gap: calc(54 * var(--w));
+}
+
+.list-grid .print-card,
+.list-grid .print-card.landscape {
+  width: 100%;
 }
 
 /* Bag Drawer */
