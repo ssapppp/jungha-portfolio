@@ -26,14 +26,14 @@ const COPY = {
   KOR: {
     entranceAriaLabel: '전시장 입구',
     entranceKicker: '2026 SOLO EXHIBITION',
-    entranceMeta: 'PARK JUNG HA · 09 WORKS · JEJU',
+    entranceMeta: 'PARK JUNG HA · 10 WORKS · JEJU',
     entranceEyebrow: '박정하 포트폴리오 전시장',
     entranceTitle: '2026 Portfolio',
     entranceSubtitle: '그래픽 · 캐릭터 · 포스터 · 3D · 모션 아카이브',
     entranceCta: '문 열고 입장하기',
     navIndex: '목차',
     searchLabel: '검색…',
-    searchPlaceholder: '작품명 또는 작가명을 검색하세요…',
+    searchPlaceholder: '프로젝트 또는 분야를 검색하세요…',
     searchEmpty: (q: string) => `“${q}”에 해당하는 작품이 없습니다.`,
     hintWalk1: '스크롤 또는 드래그로 둘러보기',
     hintWalk2: '그림을 클릭해 가까이 보기',
@@ -110,14 +110,14 @@ const COPY = {
   ENG: {
     entranceAriaLabel: 'Gallery Entrance',
     entranceKicker: '2026 SOLO EXHIBITION',
-    entranceMeta: 'PARK JUNG HA · 09 WORKS · JEJU',
+    entranceMeta: 'PARK JUNG HA · 10 WORKS · JEJU',
     entranceEyebrow: 'PARK JUNG HA EXHIBITION HALL',
     entranceTitle: '2026 Portfolio',
     entranceSubtitle: 'GRAPHIC · CHARACTER · POSTER · 3D · MOTION ARCHIVE',
     entranceCta: 'ENTER GALLERY',
     navIndex: 'Index',
     searchLabel: 'Search…',
-    searchPlaceholder: 'Search prints or artists…',
+    searchPlaceholder: 'Search projects or fields…',
     searchEmpty: (q: string) => `No prints match “${q}”.`,
     hintWalk1: 'Scroll or drag to walk round',
     hintWalk2: 'Click a painting to look closer',
@@ -745,7 +745,7 @@ export default function App() {
           >
             {t.navIndex}
           </button>
-          {(['01', '02', '03', '04', '05', '06', '07', '08'] as const).map((label, idx) => (
+          {(['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'] as const).map((label, idx) => (
             <button
               key={label}
               type="button"
@@ -762,7 +762,7 @@ export default function App() {
           <button
             type="button"
             className="nav-search nav-fade"
-            style={{ '--i': 15 } as React.CSSProperties}
+            style={{ '--i': 17 } as React.CSSProperties}
             onClick={() => setSearchOpen(true)}
             aria-label={t.searchLabel}
           >
@@ -787,7 +787,7 @@ export default function App() {
 
           <div
             className="nav-lang nav-fade"
-            style={{ '--i': 16 } as React.CSSProperties}
+            style={{ '--i': 18 } as React.CSSProperties}
             role="group"
             aria-label="Language"
           >
@@ -807,7 +807,7 @@ export default function App() {
           <button
             type="button"
             className="nav-icon-btn nav-account nav-fade"
-            style={{ '--i': 17 } as React.CSSProperties}
+            style={{ '--i': 19 } as React.CSSProperties}
             onClick={() => setInfoModal('account')}
             aria-label={t.accountTitle}
           >
@@ -829,7 +829,7 @@ export default function App() {
           <button
             type="button"
             className="nav-icon-btn nav-heart nav-fade"
-            style={{ '--i': 18 } as React.CSSProperties}
+            style={{ '--i': 20 } as React.CSSProperties}
             onClick={() => setInfoModal('saved')}
             aria-label={t.savedTitle}
           >
@@ -850,7 +850,7 @@ export default function App() {
           <button
             type="button"
             className="nav-icon-btn nav-contact nav-fade"
-            style={{ '--i': 19 } as React.CSSProperties}
+            style={{ '--i': 21 } as React.CSSProperties}
             onClick={() => {
               setContactSent(false);
               setInfoModal('contact');

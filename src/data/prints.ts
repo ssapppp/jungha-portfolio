@@ -55,6 +55,7 @@ export interface PrintItem {
   customImageBg?: string;
   customImagePosX?: number;
   frameOrientation?: 'portrait' | 'landscape';
+  isBlank?: boolean;
   projectMeta?: ProjectMetaRow[];
   galleryImages?: GalleryImageItem[];
   carouselImages?: string[];
@@ -82,6 +83,7 @@ const RAW_PRINTS: Array<{
   customImageBg?: string;
   customImagePosX?: number;
   frameOrientation?: 'portrait' | 'landscape';
+  isBlank?: boolean;
   projectMeta?: ProjectMetaRow[];
   galleryImages?: GalleryImageItem[];
   carouselImages?: string[];
@@ -491,8 +493,8 @@ const RAW_PRINTS: Array<{
       {
         label: 'Contribution',
         labelKo: '기여도',
-        value: '70%',
-        valueKo: '70%',
+        value: '70% (Planning, Modeling, Painting)',
+        valueKo: '70%(기획, 모델링, 도색)',
       },
       {
         label: 'Role',
@@ -626,11 +628,92 @@ const RAW_PRINTS: Array<{
       },
     ],
   },
+  {
+    title: 'POISE — Intelligent Mobility Cane',
+    titleKo: 'POISE — 보행 보조 지팡이',
+    artist: 'Product Design',
+    artistKo: '제품 디자인',
+    year: 2026,
+    price: 60,
+    descStart: '',
+    descStartKo: '',
+    fullDescription:
+      'POISE is an intelligent mobility aid designed for stroke patients experiencing hemiplegia, combining an ergonomic adaptive grip handle with a gyro-stabilized four-point base for stability, comfort, and terrain adaptability.',
+    fullDescriptionKo:
+      '편마비를 겪는 뇌졸중 환자의 보행 안정성과 독립적인 일상을 돕기 위해 디자인한 지능형 보행 보조 지팡이 POISE입니다. 어댑티브 인체공학 핸들과 지형에 맞춰 균형을 잡는 자이로 4점 지지 시스템을 결합했습니다.',
+    customImage: '/assets/aistudio/spark 01.jpg',
+    customImageFit: 'contain',
+    customImageBg: '#ffffff',
+    frameOrientation: 'landscape',
+    galleryImages: [
+      {
+        src: '/assets/aistudio/spark 01.jpg',
+        caption: 'POISE — Product Cover',
+        captionKo: 'POISE — 메인 커버',
+      },
+      {
+        src: '/assets/aistudio/spark 02.jpg',
+        caption: 'Background & Desk Research',
+        captionKo: '배경 및 데스크 리서치',
+      },
+      {
+        src: '/assets/aistudio/spark 03.jpg',
+        caption: 'Concept Overview',
+        captionKo: '콘셉트 개요',
+      },
+      {
+        src: '/assets/aistudio/spark 04.jpg',
+        caption: 'Optimal Cane Length & Proper Posture',
+        captionKo: '적정 길이 및 바른 자세 가이드',
+      },
+      {
+        src: '/assets/aistudio/spark 05.jpg',
+        caption: 'Handle Detail',
+        captionKo: '핸들 디테일',
+      },
+      {
+        src: '/assets/aistudio/spark 06.jpg',
+        caption: 'Point Detail & Gyro System',
+        captionKo: '자이로 4점 지지 시스템',
+      },
+      {
+        src: '/assets/aistudio/spark 07.jpg',
+        caption: 'Usage Scenario',
+        captionKo: '사용 시나리오',
+      },
+    ],
+    projectMeta: [
+      {
+        label: 'Duration',
+        labelKo: '작업기간',
+        value: '3 months',
+        valueKo: '3개월',
+      },
+      {
+        label: 'Contribution',
+        labelKo: '기여도',
+        value: '30%',
+        valueKo: '30%',
+      },
+      {
+        label: 'Role',
+        labelKo: '역 할',
+        value: 'Logo Design, Image Editing, Overall Layout',
+        valueKo: '로고디자인, 이미지편집, 전체적인 레이아웃',
+      },
+      {
+        label: 'Program',
+        labelKo: '프로그램',
+        value: 'Photoshop, Illustrator',
+        valueKo: 'Photoshop, Illustrator',
+      },
+    ],
+  },
 ];
 
 export function getPrintCrop(i: number): PrintCrop {
   const [colStart, colEnd] = COLS[i % 3];
-  const [rowStart, rowEnd] = ROWS[Math.floor(i / 3)];
+  const [rowStart, rowEnd] = ROWS[Math.min(Math.floor(i / 3), ROWS.length - 1)];
   return {
     x: colStart + 6,
     y: rowStart + 6,
@@ -655,6 +738,7 @@ export const PRINTS: PrintItem[] = RAW_PRINTS.map((item, i) => ({
   customImageBg: item.customImageBg,
   customImagePosX: item.customImagePosX,
   frameOrientation: item.frameOrientation,
+  isBlank: item.isBlank,
   projectMeta: item.projectMeta,
   galleryImages: item.galleryImages,
   carouselImages: item.carouselImages,

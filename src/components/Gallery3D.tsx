@@ -168,6 +168,33 @@ function createShadowTexture(): THREE.CanvasTexture {
   return tex;
 }
 
+function createBlankCanvasTexture(anisotropy: number): THREE.CanvasTexture {
+  const w = 512;
+  const h = 688;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d')!;
+
+  ctx.fillStyle = '#FAF5EB';
+  ctx.fillRect(0, 0, w, h);
+
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+  grad.addColorStop(1, 'rgba(229, 216, 193, 0.25)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = 'rgba(58, 53, 80, 0.1)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(28, 28, w - 56, h - 56);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = anisotropy;
+  return tex;
+}
+
 function drawLabelCanvas(
   canvas: HTMLCanvasElement,
   artist: string,
@@ -616,12 +643,23 @@ export const Gallery3D = React.forwardRef<GalleryHandle, Gallery3DProps>(
 
       redrawLabelsRef.current = redrawAllLabels;
 
-      // Print crop materials (9 unique prints, initially solid cream until sheet loads)
+      // Print crop materials (initial blank paper texture for blank works, cream until loaded for others)
+      let blankCanvasTex: THREE.CanvasTexture | null = null;
       const printMaterials: THREE.MeshBasicMaterial[] = [];
       for (let i = 0; i < PRINTS.length; i++) {
-        const mat = new THREE.MeshBasicMaterial({ color: '#FAF1E0' });
-        printMaterials.push(mat);
-        materials.push(mat);
+        if (PRINTS[i].isBlank) {
+          if (!blankCanvasTex) {
+            blankCanvasTex = createBlankCanvasTexture(renderer.capabilities.getMaxAnisotropy());
+            textures.push(blankCanvasTex);
+          }
+          const mat = new THREE.MeshBasicMaterial({ map: blankCanvasTex });
+          printMaterials.push(mat);
+          materials.push(mat);
+        } else {
+          const mat = new THREE.MeshBasicMaterial({ color: '#FAF1E0' });
+          printMaterials.push(mat);
+          materials.push(mat);
+        }
       }
 
       const slots: PrintSlotMeta[] = [];
@@ -941,7 +979,7 @@ export const Gallery3D = React.forwardRef<GalleryHandle, Gallery3DProps>(
           }
           textures.push(sheetTex);
           for (let i = 0; i < PRINTS.length; i++) {
-            if (PRINTS[i].customImage) continue;
+            if (PRINTS[i].customImage || PRINTS[i].isBlank) continue;
             const crop = getPrintCrop(i);
             const tex = sheetTex.clone();
             tex.needsUpdate = true;

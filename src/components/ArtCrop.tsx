@@ -18,10 +18,21 @@ export const ArtCrop: React.FC<ArtCropProps> = ({
   const [cropStyle, setCropStyle] = useState<React.CSSProperties>({});
 
   useLayoutEffect(() => {
-    const customImage = PRINTS[printIndex]?.customImage;
-    const customImageFit = PRINTS[printIndex]?.customImageFit ?? 'cover';
-    const customImageBg = PRINTS[printIndex]?.customImageBg ?? '#ffffff';
-    const customImagePosX = PRINTS[printIndex]?.customImagePosX ?? 0.5;
+    const print = PRINTS[printIndex];
+    if (print?.isBlank) {
+      setCropStyle({
+        backgroundColor: '#FAF5EB',
+        backgroundImage:
+          'linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(236,225,204,0.22) 100%)',
+        boxShadow: 'inset 0 0 0 1px rgba(58, 53, 80, 0.08)',
+      });
+      return;
+    }
+
+    const customImage = print?.customImage;
+    const customImageFit = print?.customImageFit ?? 'cover';
+    const customImageBg = print?.customImageBg ?? '#ffffff';
+    const customImagePosX = print?.customImagePosX ?? 0.5;
     if (customImage) {
       setCropStyle({
         backgroundImage: `url("${customImage}")`,
